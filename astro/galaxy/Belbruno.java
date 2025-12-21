@@ -2,7 +2,6 @@ package astro.galaxy;
 
 import java.awt.*;
 import java.awt.event.*;
-import java.applet.*;
 // import java.awt.image.*;
 // import java.util.*;
 // import java.io.*;
@@ -12,7 +11,7 @@ import javax.swing.*;
 
 import myutil.*;
 
-public class Belbruno extends JApplet implements ActionListener, WindowListener,
+public class Belbruno extends JPanel implements SimApp, ActionListener, WindowListener,
 						ItemListener
 {	
         JTextField ROTRATE;
@@ -131,7 +130,7 @@ public class Belbruno extends JApplet implements ActionListener, WindowListener,
 	    gc.setSize(400,400);
 	    gc.setVisible(true);
 
-	    Container c = getContentPane();
+	    Container c = this;
 	    c.setLayout(new BoxLayout(c, BoxLayout.Y_AXIS));
 	    c.add(gc);
 	    c.add(gp);
@@ -140,6 +139,10 @@ public class Belbruno extends JApplet implements ActionListener, WindowListener,
 	    c.add(bp);
 	    // add(gc);
 	    // gc.show();
+	}
+
+	public void start() {
+		// No-op for this simulation
 	}
 
 	public void itemStateChanged(ItemEvent e) {
