@@ -1,6 +1,6 @@
 # Belbruno Transfer Simulator
 
-A Java-based gravitational N-body simulator demonstrating low-energy lunar transfer trajectories using the weak stability boundary (WSB) concept developed by Edward Belbruno.
+A Java-based gravitational N-body simulator by Prof. Robert Vanderbei (Princeton University), demonstrating low-energy lunar transfer trajectories using the weak stability boundary (WSB) concept developed by Edward Belbruno.
 
 ## Overview
 
