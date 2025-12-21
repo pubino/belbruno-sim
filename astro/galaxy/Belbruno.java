@@ -6,7 +6,7 @@ import java.applet.*;
 // import java.awt.image.*;
 // import java.util.*;
 // import java.io.*;
-// import java.net.*;
+import java.net.URI;
 // import java.text.*;
 import javax.swing.*;
 
@@ -41,7 +41,15 @@ public class Belbruno extends JApplet implements ActionListener, WindowListener,
 	final int RUNGEKUTTA=3;
 
         public static void main(String[] args) {
-                new AppletFrame(new Belbruno(), 1000, 1000);
+                // Enable macOS screen menu bar
+                System.setProperty("apple.laf.useScreenMenuBar", "true");
+                System.setProperty("apple.awt.application.name", "Belbruno Simulator");
+
+                Belbruno belbruno = new Belbruno();
+                AppletFrame frame = new AppletFrame(belbruno, 1000, 1000);
+
+                // Create macOS menu bar
+                belbruno.setupMenuBar(frame);
         }
 
 	public void init()
@@ -84,6 +92,10 @@ public class Belbruno extends JApplet implements ActionListener, WindowListener,
 	    START.setToolTipText("Start the simulation");
 	    PAUSEPLAY.setToolTipText("Pause the simulation");
 	    APPLY.setToolTipText("Apply the parameters dt and warp");
+
+	    START.setEnabled(false);
+	    PAUSEPLAY.setEnabled(false);
+	    APPLY.setEnabled(false);
 
 	    gp = new JPanel();
 	    gp.setLayout(new BoxLayout(gp, BoxLayout.X_AXIS));
@@ -131,12 +143,18 @@ public class Belbruno extends JApplet implements ActionListener, WindowListener,
 	}
 
 	public void itemStateChanged(ItemEvent e) {
-	  if (e.getItem().equals("L1-L5 M/m=2")) {rotrate=0; dt=1.0e-6; warp=200; n=7; N.enable();} else 
-	  if (e.getItem().equals("Test")) {rotrate=0; dt=0.0005; warp=50; n=4; N.disable();} else 
-	  if (e.getItem().equals("L1-L5 M/m=40")) {rotrate=0; dt=1.0e-5; warp=5; n=7; N.enable();}else 
+	  if (e.getItem().equals("L1-L5 M/m=2")) {rotrate=0; dt=1.0e-6; warp=200; n=7; N.enable();} else
+	  if (e.getItem().equals("Test")) {rotrate=0; dt=0.0005; warp=50; n=4; N.disable();} else
+	  if (e.getItem().equals("L1-L5 M/m=40")) {rotrate=0; dt=1.0e-5; warp=5; n=7; N.enable();}else
 	  {}
-	  ROTRATE.setText(""+rotrate); 
+	  ROTRATE.setText(""+rotrate);
 	  DT.setText(""+dt); WARP.setText(""+warp); N.setText(""+n);
+
+	  if (!e.getItem().equals("--Select One--")) {
+	    START.setEnabled(true);
+	    PAUSEPLAY.setEnabled(true);
+	    APPLY.setEnabled(true);
+	  }
 	}
 
         public void actionPerformed(ActionEvent e)
@@ -273,4 +291,34 @@ public class Belbruno extends JApplet implements ActionListener, WindowListener,
 	public void windowDeiconified(WindowEvent e) { gc.timer.start(); }
 	public void windowActivated(WindowEvent e) { }
 	public void windowDeactivated(WindowEvent e) { }
+
+	public void setupMenuBar(Frame frame) {
+		MenuBar menuBar = new MenuBar();
+
+		// Controls menu
+		Menu controlsMenu = new Menu("Controls");
+		MenuItem startItem = new MenuItem("Start", new MenuShortcut(KeyEvent.VK_R));
+		MenuItem pauseItem = new MenuItem("Pause", new MenuShortcut(KeyEvent.VK_P));
+		startItem.addActionListener(e -> START.doClick());
+		pauseItem.addActionListener(e -> PAUSEPLAY.doClick());
+		controlsMenu.add(startItem);
+		controlsMenu.add(pauseItem);
+
+		// Help menu
+		Menu helpMenu = new Menu("Help");
+		MenuItem homePageItem = new MenuItem("Prof. Vanderbei's Home Page");
+		homePageItem.addActionListener(e -> {
+			try {
+				Desktop.getDesktop().browse(new URI("https://vanderbei.princeton.edu"));
+			} catch (Exception ex) {
+				ex.printStackTrace();
+			}
+		});
+		helpMenu.add(homePageItem);
+
+		menuBar.add(controlsMenu);
+		menuBar.add(helpMenu);
+
+		frame.setMenuBar(menuBar);
+	}
 }
