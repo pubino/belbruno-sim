@@ -101,7 +101,3 @@ This simulator was originally written as a Java Applet for web browsers. It has 
 - Belbruno, E. (2004). Capture Dynamics and Chaotic Motions in Celestial Mechanics
 - Belbruno, E. & Miller, J. (1993). Sun-perturbed Earth-to-Moon transfers with ballistic capture
 - Lagrange points: https://en.wikipedia.org/wiki/Lagrange_point
-
-## License
-
-Educational/Research use.
