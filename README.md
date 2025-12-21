@@ -1,6 +1,6 @@
 # Belbruno Transfer Simulator
 
-Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps).
+Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps#belbruno-sim).
 
 A Java-based gravitational N-body simulator by Professor Robert Vanderbei, Princeton University, demonstrating low-energy lunar transfer trajectories using the weak stability boundary (WSB) concept developed by Edward Belbruno.
 
