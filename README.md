@@ -1,5 +1,37 @@
 # Belbruno Transfer Simulator
 
+[Run in your browser](https://pubino.github.io/belbruno-sim/).
+
+The browser includes the three presets from the Java menu and all four
+integrator modes. Midpoint preserves the original unsoftened drift-and-kick
+update. The Test preset starts with two coincident bodies. Midpoint and
+TrapNewt report that singularity, and Runge–Kutta 4 uses the original softened
+force. The browser wires Runge–Kutta 4 to its original Java branch.
+
+The Python model runs in a Pyodide worker. The build exports initial conditions
+from the Java app, and the tests compare coordinates, velocities and
+accelerations with the original integrators.
+
+### Browser development
+
+```sh
+docker-compose up --build preview
+# Preview at http://localhost:8000
+docker-compose run --build --rm js-check
+docker-compose run --build --rm test
+```
+
+For a local build with JDK 25, uv and Node installed:
+
+```sh
+uv sync --locked --python 3.13.12
+uv run python scripts/build_site.py
+uv run playwright install --only-shell chromium
+uv run python -m unittest discover -s tests -v
+npm ci
+npm run check
+```
+
 Part of [Prof. Robert Vanderbei's Java Applications](https://pubino.github.io/vanderbei-apps#belbruno-sim).
 
 A Java-based gravitational N-body simulator by Professor Robert Vanderbei, Princeton University, demonstrating low-energy lunar transfer trajectories using the weak stability boundary (WSB) concept developed by Edward Belbruno.
